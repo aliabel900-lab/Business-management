@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sales Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Sales Page</h1>
+
+<nav>
+  <a href="admin.html">Dashboard</a>
+  <a href="customer.html">Customers</a>
+  <a href="sale.html">Sales</a>
+  <a href="order.html">Orders</a>
+  <a href="credit.html">Credit Management</a>
+</nav>
+
+<p>Sales records here.</p>
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+}
+
+/* HEADER */
+header{
+    background:#0f172a;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+/* FORM */
+form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    margin:8px;
+    width:200px;
+}
+
+button{
+    padding:10px 15px;
+    background:#0f172a;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#1e293b;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#0f172a;
+    color:white;
+}
+
+/* TOTAL BOX */
+.total-box{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    font-size:20px;
+    font-weight:bold;
+}
+
+.delete-btn{
+    background:red;
+    padding:5px 10px;
+    border:none;
+    color:white;
+    border-radius:4px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sales Management System</h1>
+</header>
+
+<div class="container">
+
+    <!-- TOTAL SALES -->
+    <div class="total-box">
+        Total Sales: Ksh <span id="totalSales">0</span>
+    </div>
+
+    <!-- SALES FORM -->
+    <form id="salesForm">
+
+        <input type="text" id="customer" placeholder="Customer Name" required>
+
+        <input type="text" id="product" placeholder="Product Name" required>
+
+        <input type="number" id="price" placeholder="Price" required>
+
+        <input type="number" id="quantity" placeholder="Quantity" required>
+
+        <button type="submit">Add Sale</button>
+
+    </form>
+
+    <!-- SALES TABLE -->
+    <table>
+
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="salesTable">
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const form = document.getElementById("salesForm");
+const salesTable = document.getElementById("salesTable");
+const totalSalesDisplay = document.getElementById("totalSales");
+
+let totalSales = 0;
+
+// ADD SALE
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let customer = document.getElementById("customer").value;
+    let product = document.getElementById("product").value;
+    let price = parseFloat(document.getElementById("price").value);
+    let quantity = parseInt(document.getElementById("quantity").value);
+
+    let total = price * quantity;
+
+    totalSales += total;
+
+    totalSalesDisplay.innerText = totalSales;
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${customer}</td>
+        <td>${product}</td>
+        <td>${price}</td>
+        <td>${quantity}</td>
+        <td>${total}</td>
+        <td>
+            <button class="delete-btn" onclick="deleteSale(this, ${total})">
+                Delete
+            </button>
+        </td>
+    `;
+
+    salesTable.appendChild(row);
+
+    form.reset();
+
+});
+
+// DELETE SALE
+function deleteSale(button, total){
+
+    totalSales -= total;
+
+    totalSalesDisplay.innerText = totalSales;
+
+    button.parentElement.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>

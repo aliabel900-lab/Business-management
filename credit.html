@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Credit Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Credit Management</h1>
+
+<nav>
+  <a href="admin.html">Dashboard</a>
+  <a href="customer.html">Customers</a>
+  <a href="sale.html">Sales</a>
+  <a href="order.html">Orders</a>
+  <a href="credit.html">Credit Management</a>
+</nav>
+
+<p>Credit records here.</p>
+<style>
+body{
+    font-family:Arial, sans-serif;
+    margin:0;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+    background:#0f172a;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+/* SUMMARY CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.value{
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* FORM */
+form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+input, select{
+    padding:10px;
+    margin:8px;
+    width:200px;
+}
+
+button{
+    padding:10px 15px;
+    background:#0f172a;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e293b;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#0f172a;
+    color:white;
+}
+
+.paid{
+    color:green;
+    font-weight:bold;
+}
+
+.unpaid{
+    color:red;
+    font-weight:bold;
+}
+
+.delete-btn{
+    background:red;
+    padding:5px 10px;
+    border:none;
+    color:white;
+    border-radius:4px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Credit Management System</h1>
+</header>
+
+<div class="container">
+
+    <!-- SUMMARY -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Credit Records</h3>
+            <div class="value" id="totalCredits">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Credit Amount</h3>
+            <div class="value">
+                Ksh <span id="creditAmount">0</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Unpaid Credits</h3>
+            <div class="value" id="unpaidCredits">0</div>
+        </div>
+
+    </div>
+
+    <!-- FORM -->
+    <form id="creditForm">
+
+        <input type="text" id="customer" placeholder="Customer Name" required>
+
+        <input type="number" id="amount" placeholder="Credit Amount" required>
+
+        <select id="status" required>
+            <option value="">Select Status</option>
+            <option value="Paid">Paid</option>
+            <option value="Unpaid">Unpaid</option>
+        </select>
+
+        <button type="submit">Add Credit</button>
+
+    </form>
+
+    <!-- TABLE -->
+    <table>
+
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="creditTable">
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const form = document.getElementById("creditForm");
+const creditTable = document.getElementById("creditTable");
+
+const totalCreditsDisplay = document.getElementById("totalCredits");
+const creditAmountDisplay = document.getElementById("creditAmount");
+const unpaidCreditsDisplay = document.getElementById("unpaidCredits");
+
+let totalCredits = 0;
+let totalAmount = 0;
+let unpaidCredits = 0;
+
+// ADD CREDIT
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let customer = document.getElementById("customer").value;
+    let amount = parseFloat(document.getElementById("amount").value);
+    let status = document.getElementById("status").value;
+
+    totalCredits++;
+    totalAmount += amount;
+
+    if(status === "Unpaid"){
+        unpaidCredits++;
+    }
+
+    updateDashboard();
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${customer}</td>
+        <td>Ksh ${amount}</td>
+        <td class="${status === 'Paid' ? 'paid' : 'unpaid'}">
+            ${status}
+        </td>
+        <td>
+            <button class="delete-btn"
+            onclick="deleteCredit(this, ${amount}, '${status}')">
+            Delete
+            </button>
+        </td>
+    `;
+
+    creditTable.appendChild(row);
+
+    form.reset();
+
+});
+
+// UPDATE SUMMARY
+function updateDashboard(){
+
+    totalCreditsDisplay.innerText = totalCredits;
+    creditAmountDisplay.innerText = totalAmount;
+    unpaidCreditsDisplay.innerText = unpaidCredits;
+
+}
+
+// DELETE CREDIT
+function deleteCredit(button, amount, status){
+
+    totalCredits--;
+    totalAmount -= amount;
+
+    if(status === "Unpaid"){
+        unpaidCredits--;
+    }
+
+    updateDashboard();
+
+    button.parentElement.parentElement.remove();
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Customer Page</h1>
+
+<nav>
+  <a href="admin.html">Dashboard</a>
+  <a href="customer.html">Customers</a>
+  <a href="sale.html">sales</a>
+  <a href="order.html">Orders</a>
+  <a href="credit.html">Credit Management</a>
+</nav>
+
+<p>Customer records here.</p>
+<style>
+body{
+    font-family:Arial, sans-serif;
+    margin:0;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+    background:#0f172a;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+/* FORM */
+form{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+    width:200px;
+}
+
+button{
+    padding:10px 15px;
+    background:#0f172a;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#1e293b;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#0f172a;
+    color:white;
+}
+
+.delete-btn{
+    background:red;
+    padding:5px 10px;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:4px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Customer Management System</h1>
+</header>
+
+<div class="container">
+
+    <!-- ADD CUSTOMER FORM -->
+    <form id="customerForm">
+        <input type="text" id="name" placeholder="Customer Name" required>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+        <input type="text" id="email" placeholder="Email" required>
+        <button type="submit">Add Customer</button>
+    </form>
+
+    <!-- CUSTOMER TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="customerTable">
+            <!-- Customers will appear here -->
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+// GET ELEMENTS
+const form = document.getElementById("customerForm");
+const table = document.getElementById("customerTable");
+
+// ADD CUSTOMER
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${name}</td>
+        <td>${phone}</td>
+        <td>${email}</td>
+        <td><button class="delete-btn" onclick="deleteCustomer(this)">Delete</button></td>
+    `;
+
+    table.appendChild(row);
+
+    form.reset();
+});
+
+// DELETE CUSTOMER
+function deleteCustomer(btn){
+    btn.parentElement.parentElement.remove();
+}
+</script>
+
+</body>
+</html>

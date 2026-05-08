@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    font-family: Arial;
+    margin: 0;
+    padding: 20px;
+}
+
+nav{
+    background: black;
+    padding: 15px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 18px;
+}
+
+nav a:hover{
+    color: orange;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    background:#0f172a;
+    color:white;
+    position:fixed;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    margin:10px 0;
+    border-radius:5px;
+}
+
+.sidebar a:hover{
+    background:#1e293b;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:240px;
+    width:100%;
+    padding:20px;
+}
+
+/* HEADER */
+
+.header{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#555;
+}
+
+.value{
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* FORMS */
+
+.form-section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.form-section h2{
+    margin-bottom:15px;
+}
+
+input, select{
+    padding:10px;
+    margin:8px;
+    width:200px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#0f172a;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#1e293b;
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#0f172a;
+    color:white;
+}
+
+.delete-btn{
+    background:red;
+    padding:5px 10px;
+}
+
+  </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header">
+        <h1>Business Dashboard</h1>
+        <p>Manage Customers, Sales, Orders & Credits</p>
+    </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="admin.html">Dashboard</a>
+        <a href="customer.html">Customers</a>
+        <a href="sale.html">sales</a>
+        <a href="order.html">Orders</a>
+        <a href="credit.html">Credit Management</a>
+    </nav>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <div class="value" id="customerCount">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <div class="value">Ksh <span id="salesTotal">0</span></div>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <div class="value" id="ordersTotal">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Pending Orders</h3>
+            <div class="value" id="pendingOrders">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Unpaid Credits</h3>
+            <div class="value" id="unpaidCredits">0</div>
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER FORM -->
+
+    <div class="form-section">
+
+        <h2>Add Customer</h2>
+
+        <form id="customerForm">
+
+            <input type="text" id="customerName" placeholder="Customer Name" required>
+
+            <button type="submit">Add Customer</button>
+
+        </form>
+
+    </div>
+
+    <!-- SALES FORM -->
+
+    <div class="form-section">
+
+        <h2>Add Sale</h2>
+
+        <form id="salesForm">
+
+            <input type="number" id="saleAmount" placeholder="Sale Amount" required>
+
+            <button type="submit">Add Sale</button>
+
+        </form>
+
+    </div>
+
+    <!-- ORDER FORM -->
+
+    <div class="form-section">
+
+        <h2>Add Order</h2>
+
+        <form id="orderForm">
+
+            <select id="orderStatus" required>
+                <option value="">Select Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <button type="submit">Add Order</button>
+
+        </form>
+
+    </div>
+
+    <!-- CREDIT FORM -->
+
+    <div class="form-section">
+
+        <h2>Add Credit</h2>
+
+        <form id="creditForm">
+
+            <input type="number" id="creditAmount" placeholder="Credit Amount" required>
+
+            <select id="creditStatus" required>
+                <option value="">Select Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Unpaid">Unpaid</option>
+            </select>
+
+            <button type="submit">Add Credit</button>
+
+        </form>
+
+    </div>
+
+    <!-- RECORD TABLE -->
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Type</th>
+                <th>Details</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="recordsTable">
+
+        </tbody>
+
+    </table>
+
+<script>
+
+// DASHBOARD VALUES
+
+let customers = 0;
+let sales = 0;
+let orders = 0;
+let pending = 0;
+let unpaid = 0;
+
+// DISPLAY ELEMENTS
+
+const customerCount = document.getElementById("customerCount");
+const salesTotal = document.getElementById("salesTotal");
+const ordersTotal = document.getElementById("ordersTotal");
+const pendingOrders = document.getElementById("pendingOrders");
+const unpaidCredits = document.getElementById("unpaidCredits");
+
+const recordsTable = document.getElementById("recordsTable");
+
+// UPDATE DASHBOARD
+
+function updateDashboard(){
+
+    customerCount.innerText = customers;
+    salesTotal.innerText = sales;
+    ordersTotal.innerText = orders;
+    pendingOrders.innerText = pending;
+    unpaidCredits.innerText = unpaid;
+
+}
+
+// ADD CUSTOMER
+
+document.getElementById("customerForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name =
+    document.getElementById("customerName").value;
+
+    customers++;
+
+    addRecord("Customer", name, "Added");
+
+    updateDashboard();
+
+    this.reset();
+
+});
+
+// ADD SALE
+
+document.getElementById("salesForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let amount =
+    parseFloat(document.getElementById("saleAmount").value);
+
+    sales += amount;
+
+    addRecord("Sale", "Ksh " + amount, "Completed");
+
+    updateDashboard();
+
+    this.reset();
+
+});
+
+// ADD ORDER
+
+document.getElementById("orderForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let status =
+    document.getElementById("orderStatus").value;
+
+    orders++;
+
+    if(status === "Pending"){
+        pending++;
+    }
+
+    addRecord("Order", "New Order", status);
+
+    updateDashboard();
+
+    this.reset();
+
+});
+
+// ADD CREDIT
+
+document.getElementById("creditForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let amount =
+    parseFloat(document.getElementById("creditAmount").value);
+
+    let status =
+    document.getElementById("creditStatus").value;
+
+    if(status === "Unpaid"){
+        unpaid++;
+    }
+
+    addRecord("Credit", "Ksh " + amount, status);
+
+    updateDashboard();
+
+    this.reset();
+
+});
+
+// ADD RECORD TO TABLE
+
+function addRecord(type, details, status){
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${type}</td>
+        <td>${details}</td>
+        <td>${status}</td>
+        <td>
+            <button class="delete-btn"
+            onclick="deleteRecord(this)">
+            Delete
+            </button>
+        </td>
+    `;
+
+    recordsTable.appendChild(row);
+
+}
+
+// DELETE RECORD
+
+function deleteRecord(button){
+
+    button.parentElement.parentElement.remove();
+
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
